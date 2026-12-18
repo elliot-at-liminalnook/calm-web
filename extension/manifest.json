@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Calm Web",
+  "version": "0.9.2",
+  "description": "Hides hostile, sarcastic, conspiratorial and low-substance text, and disturbing or uninformative images, on any page before you see it, using the Gemini Decisions API.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "unlimitedStorage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Calm Web", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+extension/local-key.json
+test/out/
+test/pages/
+# Screenshots of other people's posts, used as local test cases only
+test/img/accusation_tweet.png
+test/img/labelled_meme.png
+test/img/shock_meme.png

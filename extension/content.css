@@ -1,0 +1,100 @@
+/* Calm Web: states set by content.js on each text block via data-calm.
+   pending  = waiting for a verdict (text is not readable)
+   hidden   = verdict says hide (collapsed to a one-line stub, click to show)
+   ok/skip  = visible, untouched
+   revealed = the user clicked a hidden block */
+
+[data-calm="pending"] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  background: rgba(127, 127, 127, 0.12) !important;
+  border-radius: 4px !important;
+  user-select: none !important;
+}
+[data-calm="pending"] > :not([data-calm]):not(:has([data-calm])) {
+  visibility: hidden !important;
+}
+
+/* Collapse the block's own text and inline children, but keep nested blocks,
+   which carry their own verdicts. --calm-fs / --calm-lh hold the original sizes. */
+[data-calm="hidden"] {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  min-height: 0 !important;
+  cursor: pointer !important;
+}
+[data-calm="hidden"] > :not([data-calm]):not(:has([data-calm])) {
+  display: none !important;
+}
+[data-calm="hidden"] > [data-calm],
+[data-calm="hidden"] > :has([data-calm]) {
+  font-size: var(--calm-fs, 1rem) !important;
+  line-height: var(--calm-lh, normal) !important;
+  cursor: auto;
+}
+[data-calm="hidden"]::before {
+  content: attr(data-calm-label);
+  display: block;
+  font: 400 11px/1.9 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: rgba(127, 127, 127, 0.9);
+  -webkit-text-fill-color: rgba(127, 127, 127, 0.9);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-calm="hidden"]:hover::before {
+  color: rgba(127, 127, 127, 1);
+  text-decoration: underline;
+}
+html[data-calm-mode="remove"] [data-calm="hidden"]::before {
+  display: none;
+}
+html[data-calm-mode="remove"] [data-calm="hidden"] {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  border-block-width: 0 !important;
+}
+
+[data-calm="hidden-more"] {
+  display: none !important;
+}
+
+[data-calm="revealed"] {
+  outline: 1px dashed rgba(127, 127, 127, 0.55) !important;
+  outline-offset: 3px !important;
+}
+
+/* Images: invisible while pending; a small stub (or nothing) when hidden. */
+img[data-calm="pending"] {
+  visibility: hidden !important;
+  background: none !important;
+}
+img[data-calm="hidden"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='24'%3E%3Crect width='200' height='24' rx='4' fill='%23808080' fill-opacity='.15'/%3E%3Ctext x='8' y='16' font-family='system-ui,sans-serif' font-size='11' fill='%23808080'%3EHidden image %C2%B7 click to show%3C/text%3E%3C/svg%3E") !important;
+  width: 200px !important;
+  height: 24px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: left top !important;
+  filter: none !important;
+  cursor: pointer !important;
+}
+html[data-calm-mode="remove"] img[data-calm="hidden"] {
+  display: none !important;
+}
+
+/* A post whose title is hidden: everything in it goes except the title's stub. */
+[data-calm-post="hidden"] > :not([data-calm-title]):not(:has([data-calm-title])) {
+  display: none !important;
+}
+
+/* Elements that are ads by construction, hidden outright while Calm Web is on. */
+html[data-calm-on] :is(shreddit-ad-post, shreddit-sidebar-ad, shreddit-comments-page-ad, shreddit-comment-tree-ad, ins.adsbygoogle) {
+  display: none !important;
+}

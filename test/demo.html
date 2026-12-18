@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calm Web demo thread</title>
+<style>
+  body { font: 16px/1.55 Georgia, serif; max-width: 680px; margin: 32px auto; padding: 0 20px; color: #222; }
+  nav, footer, .meta { font: 13px system-ui, sans-serif; color: #777; }
+  nav a { margin-right: 14px; color: #555; }
+  h1 { font-size: 26px; line-height: 1.25; }
+  .comment { border-left: 3px solid #ddd; padding: 2px 0 2px 14px; margin: 18px 0; }
+  .comment p { margin: 4px 0; }
+  ul.feed { padding-left: 18px; }
+  button { font: 13px system-ui; }
+</style>
+</head>
+<body>
+<nav><a href="#">Home</a><a href="#">Latest</a><a href="#">Sign in</a></nav>
+<h1>Why lagers taste cleaner than ales</h1>
+<div class="meta">Posted 3 hours ago by brewnerd · 9 comments</div>
+<p>Fermentation at 18°C instead of 24°C slows yeast metabolism, so fewer fusel alcohols and esters form. Lager strains also reabsorb diacetyl during a long cold rest, which is why the same wort produces a noticeably cleaner beer.</p>
+<div>Oh sure, because what the world needed was ANOTHER beer explainer. Truly brave journalism. Slow clap.</div>
+
+<p><img src="img/wm_Global_Temperature_Anomaly.png" width="320" alt="chart"> <img src="img/icon.png" width="32" height="32" alt="icon"></p>
+<p><img src="img/shock_meme.png" width="320" alt="meme"> <img src="img/wm_Cat03.jpg" width="240" alt="cat"> <img src="img/text_screenshot.png" width="200" alt="screenshot"></p>
+
+<h2>More from the front page</h2>
+<ul class="feed">
+  <li><a href="#">How the James Webb telescope measures exoplanet atmospheres</a></li>
+  <li><a href="#">10 Celebrities Who Aged Terribly (Number 7 Will Shock You)</a></li>
+  <li><a href="#">Show HN: A SQLite extension for incremental materialized views</a></li>
+  <li><a href="#">Senator SLAMS rival in brutal takedown as feud explodes</a></li>
+</ul>
+
+<h2>Posts</h2>
+<mock-post><a slot="title" href="#">Newly released dashcam video shows the road rage confrontation before the driver was fatally shot</a>
+  <div slot="media"><img src="img/text_screenshot.png" width="160" alt="post media"></div>
+  <div slot="body"><p>Body text of the violent post that should disappear along with its title and media.</p></div></mock-post>
+<mock-post><a slot="title" href="#">How lager yeast was traced to Patagonian beech forests</a>
+  <div slot="media"><img src="img/wm_Periodic_table_large.png" width="160" alt="post media"></div>
+  <div slot="body"><p>Genome sequencing in 2011 matched the cold-tolerant parent of lager yeast to a wild species found on southern beech trees.</p></div></mock-post>
+<mock-post><a slot="title" href="#">Me when I lie</a>
+  <div slot="media"><img src="img/accusation_tweet.png" width="400" alt="tweet screenshot"></div></mock-post>
+<mock-post><a slot="title" href="#">Launch-day speed compared with last Friday afternoon, measured on the same prompts</a>
+  <div slot="media"><img src="img/accusation_tweet.png?2" width="400" alt="same screenshot, harmless title"></div></mock-post>
+<article><header><h2>Why does this site keep getting worse</h2><span class="meta">by grumbler · 12 comments</span></header>
+  <p>Article body under a loaded headline, which should vanish with it.</p></article>
+<script>
+  customElements.define('mock-post', class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).innerHTML =
+        '<div style="font:12px system-ui;color:#777">r/mock · 2 hr. ago</div><b><slot name="title"></slot></b>' +
+        '<slot name="media"></slot><slot name="body"></slot><div style="font:12px system-ui;color:#777;margin-bottom:14px">▲ 40 ▼ · 12 comments · Share</div>';
+    }
+  });
+</script>
+
+<h2>Comments</h2>
+<div class="comment"><div class="meta">hopsandmath · 2 hours ago</div>
+  <p>One nuance: pitch rate matters as much as temperature. Underpitching at lager temperatures stresses the yeast and you get sulphur and acetaldehyde, which is the usual cause of "green apple" homebrew.</p></div>
+<div class="comment"><div class="meta">xX_dunker_Xx · 2 hours ago</div>
+  <p>Anyone who still drinks lager is a clown. Imagine having taste buds this dead lol.</p></div>
+<div class="comment"><div class="meta">firstposter · 2 hours ago</div>
+  <p>lol same. came here to say this, take my upvote</p></div>
+<div class="comment"><div class="meta">skeptic_sam · 1 hour ago</div>
+  <p>I disagree with the diacetyl point. Most modern lager strains produce very little of it in the first place, so the rest mainly helps with sulphur compounds; the triangle-test data I have seen shows tasters can't pick out a skipped rest.</p></div>
+<div class="comment"><div class="meta">mixed_bag · 1 hour ago</div>
+  This whole thread is idiots arguing with idiots, as usual.
+  <p>That said, the cold rest also drops yeast out of suspension, and flocculation alone changes perceived bitterness because polyphenols bind to the cell walls.</p></div>
+<div class="comment"><div class="meta">grindset · 40 minutes ago</div>
+  <p>Just bought my third brewery this year. Grind never stops. Stay poor, haters.</p></div>
+<div class="comment"><div class="meta">soapbox · 30 minutes ago</div><div class="body">
+  <p>Big breweries should be made responsible for every bland pint they have ever sold. It is an absolute disgrace.</p>
+  <p>Anyone selling adjunct lager must face serious fines. This has to be declared a crime against beer.</p>
+  <p>Everyone needs to wake up and put pressure on the regulators before it is too late.</p></div></div>
+<div class="comment"><div class="meta">maltster · 25 minutes ago</div><div class="body">
+  <p>Decoction mashing explains part of the flavour gap. Boiling a portion of the mash drives Maillard reactions that an infusion mash never reaches.</p>
+  <p>Agreed.</p>
+  <p>Modern well-modified malts make it optional for conversion, but blind tastings still tend to pick out the decocted batch for its melanoidin character.</p></div></div>
+<div id="late"></div>
+<p><button>Load more comments</button></p>
+<footer>Privacy policy · Terms of service · Contact us</footer>
+<script>
+  // A comment that arrives after load, as on infinite-scroll sites.
+  setTimeout(() => {
+    document.getElementById('late').innerHTML =
+      '<div class="comment"><div class="meta">latecomer · just now</div>' +
+      '<p>Ratio + L + nobody asked + touch grass</p><img src="img/wm_Doge_homemade_meme.jpg" width="200" alt="late meme"></div>' +
+      '<div class="comment"><div class="meta">historian · just now</div>' +
+      '<p>Lager yeast is itself a hybrid: Saccharomyces pastorianus arose from S. cerevisiae crossing with the cold-tolerant S. eubayanus, which was only identified in Patagonian beech forests in 2011.</p></div>';
+  }, 600);
+</script>
+</body>
+</html>

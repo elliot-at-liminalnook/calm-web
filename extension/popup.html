@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calm Web</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d2327; --muted: #6b757d; --line: #e2e5e8; --bg: #fbfbfa; --accent: #2f6f6a; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6e8ea; --muted: #98a1a8; --line: #33393e; --bg: #1c1f22; --accent: #7fc4bd; } }
+  * { box-sizing: border-box; }
+  body { width: 320px; margin: 0; padding: 14px 16px 12px; background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  #status { color: var(--muted); margin: 0 0 10px; min-height: 1.45em; }
+  section { border-top: 1px solid var(--line); padding: 10px 0; }
+  label.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; cursor: pointer; }
+  .sub { display: grid; grid-template-columns: 1fr 2.6em; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; padding: 0 0 6px; }
+  .sub span.hint { grid-column: 1 / -1; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
+  textarea { width: 100%; margin-top: 6px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: inherit; font: 12px/1.4 system-ui, sans-serif; resize: vertical; }
+  input[type=password], select { width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: inherit; font: inherit; }
+  button { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .keyrow { display: flex; gap: 6px; margin-top: 6px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  #keymsg { margin-top: 6px; min-height: 1.4em; }
+  output { font-variant-numeric: tabular-nums; text-align: right; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Calm Web</h1>
+    <input type="checkbox" id="enabled" title="Turn Calm Web on or off everywhere">
+  </header>
+  <p id="status"></p>
+
+  <section>
+    <label class="row"><span>Pause on <b id="host">this site</b></span><input type="checkbox" id="paused"></label>
+  </section>
+
+  <section>
+    <label class="row"><span>Filter</span>
+      <select id="filterMode" style="width: 15em"><option value="block">Hide what I don't want</option><option value="allow">Show only what I want</option></select>
+    </label>
+    <div id="allowBox" hidden>
+      <div style="margin-top:6px">Only show text and images matching (one description per line)</div>
+      <textarea id="allowRules" rows="5" spellcheck="false"></textarea>
+      <div class="sub">
+        <input type="range" id="allowThreshold" min="0.3" max="0.95" step="0.05"><output id="allowOut"></output>
+        <span class="hint">The bar. Higher shows less. The hide rules below still apply to whatever clears it.</span>
+      </div>
+      <div id="allowmsg" class="muted"></div>
+    </div>
+  </section>
+
+  <section>
+    <label class="row"><span>Hide negative or sarcastic text</span><input type="checkbox" id="hideNegative"></label>
+    <div class="sub">
+      <input type="range" id="negThreshold" min="0.1" max="0.95" step="0.05"><output id="negOut"></output>
+      <span class="hint">Lower hides more. Hides when the negative-tone score reaches this.</span>
+    </div>
+    <label class="row"><span>Hide conspiracy speculation</span><input type="checkbox" id="hideConspiracy"></label>
+    <div class="sub">
+      <input type="range" id="conThreshold" min="0.1" max="0.95" step="0.05"><output id="conOut"></output>
+      <span class="hint">Lower hides more.</span>
+    </div>
+    <label class="row"><span>Hide loaded questions</span><input type="checkbox" id="hideLoaded"></label>
+    <div id="substanceBox">
+    <label class="row"><span>Hide low-substance text</span><input type="checkbox" id="hideLowSubstance"></label>
+    <div class="sub">
+      <input type="range" id="subThreshold" min="0.05" max="0.9" step="0.05"><output id="subOut"></output>
+      <span class="hint">Higher hides more. Hides when the substance score is below this.</span>
+    </div>
+    </div>
+    <label class="row"><span>Hide disturbing or uninformative images</span><input type="checkbox" id="hideImages"></label>
+    <div class="sub"><span class="hint">Uses the negative and substance sliders above. Images under 120px are ignored.</span></div>
+  </section>
+
+  <section>
+    <div>Also hide text and images matching (one description per line)</div>
+    <textarea id="customRules" rows="4" spellcheck="false"></textarea>
+    <div class="sub">
+      <input type="range" id="ruleThreshold" min="0.1" max="0.95" step="0.05"><output id="ruleOut"></output>
+      <span class="hint">Lower hides more.</span>
+    </div>
+    <div id="rulesmsg" class="muted"></div>
+  </section>
+
+  <section>
+    <label class="row"><span>Hidden content appears as</span>
+      <select id="mode" style="width: 9.5em"><option value="placeholder">One-line stub</option><option value="remove">Nothing</option></select>
+    </label>
+    <label class="row"><span>Show text if it can't be checked</span><input type="checkbox" id="failOpen"></label>
+  </section>
+
+  <section>
+    <div>Gemini API key</div>
+    <div class="keyrow"><input type="password" id="apiKey" placeholder="Paste key" autocomplete="off"><button id="saveKey">Save</button></div>
+    <div id="keymsg" class="muted"></div>
+    <div id="usage" class="muted"></div>
+  </section>
+
+  <section>
+    <button id="report">Copy page report</button>
+    <span id="reportmsg" class="muted"></span>
+    <div class="muted" style="margin-top:6px">Copies what was hidden, shown and missed on this page, with scores and text snippets, for debugging.</div>
+  </section>
+<script src="popup.js"></script>
+</body>
+</html>

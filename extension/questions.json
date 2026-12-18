@@ -1,0 +1,88 @@
+{
+  "model": "gemini-decision-2",
+  "blockMarker": "[[BLOCK {i}]]",
+  "prefix": "Consider only the text under [[BLOCK {i}]], and judge it on its own. ",
+  "questions": {
+    "neg": {
+      "type": "noul",
+      "instructions": "Is the tone of that text hostile, insulting, contemptuous, sarcastic, mocking, sneering, complaining, jaded or dismissive, is it a rant, or is it written as outrage-bait or clickbait?",
+      "criteria": {
+        "true_description": "Insults, sneering, sarcasm, pile-ons, rage, doom-mongering, dunking on people, grumbling or weary complaints (even when mixed with a real question), rants: venting, moralising, or a string of indignant demands and sweeping assertions about what must be done, without evidence; partisan political drama, or manipulative clickbait.",
+        "false_description": "Neutral, friendly, or sincere text. Civil disagreement that gives reasons or evidence, measured analysis, and calm reporting of bad or sad news, count as no."
+      }
+    },
+    "sub": {
+      "type": "noul",
+      "instructions": "Is that text intellectually stimulating: does it explain, inform, argue with reasons, or raise an idea worth thinking about? If it is a headline or link title, does it point to such material?",
+      "criteria": {
+        "true_description": "Explanations, evidence, analysis, reasoned arguments, technical or scholarly detail, thoughtful questions, or titles of such material.",
+        "false_description": "Filler, jokes, memes, one-line reactions, gossip, bragging, small talk, advertising, or remarks with no informational content."
+      }
+    },
+    "ui": {
+      "type": "noul",
+      "instructions": "Is that text a functional part of a website's interface or metadata, rather than content someone wrote to be read?",
+      "criteria": {
+        "true_description": "Navigation, menus, button or form labels, instructions for using the site, timestamps, bylines, counts, prices, product specifications, legal or cookie notices.",
+        "false_description": "Articles, posts, comments, replies, headlines, descriptions, reviews, or any other prose or opinion."
+      }
+    },
+    "con": {
+      "type": "noul",
+      "instructions": "Does that text promote or speculate about a conspiracy: a hidden plot, secret coordination, astroturfing, a cover-up, or covert manipulation, asserted or insinuated without solid evidence?",
+      "criteria": {
+        "true_description": "Claims or 'just asking questions' insinuations that some group is secretly coordinating, faking, paying for, or covering something up, resting on suspicion, vibes, or pattern-spotting rather than evidence.",
+        "false_description": "Everything else, including sourced reporting or historical accounts of proven conspiracies, and text that debunks or criticises conspiracy theories."
+      }
+    },
+    "loaded": {
+      "type": "noul",
+      "instructions": "Does that text beg the question: is it a loaded, leading or rhetorical question (with or without a question mark), or a grievance phrased as a question, that takes an unproven claim for granted?",
+      "criteria": {
+        "true_description": "Questions such as 'Why is X so bad lately', 'Why does Y keep doing Z' or 'Why is X acting weird' that assume their premise without showing it; rhetorical questions; vague complaints or puzzlement framed as questions with no detail or evidence.",
+        "false_description": "Everything else: statements, open and specific questions, questions that supply their evidence or context, and titles of explanatory material such as 'Why the Bronze Age collapsed'."
+      }
+    }
+  },
+  "imageMarker": "[[IMAGE {i}]]",
+  "imagePrefix": "Consider only the image that follows the marker [[IMAGE {i}]], and judge it on its own. ",
+  "imageQuestions": {
+    "neg": {
+      "type": "noul",
+      "instructions": "Is that image disturbing, shocking, gory, violent, sexual, grotesque, or made to provoke disgust, outrage or mockery?",
+      "criteria": {
+        "true_description": "Gore, blood, injury, shock humour, sexual content, grotesque or distressing scenes, rage-bait or mocking memes.",
+        "false_description": "Calm, neutral or pleasant images, and clinical or technical figures."
+      }
+    },
+    "sub": {
+      "type": "noul",
+      "instructions": "Does that image convey helpful information?",
+      "criteria": {
+        "true_description": "Charts, graphs, diagrams, maps, tables, screenshots of text, code or software, documents, technical or scientific figures, and photographs that document or explain something specific.",
+        "false_description": "Memes, reaction images, jokes, novelty or AI-generated art, decorative or stock photos, selfies, pets, scenery, celebrity photos, and advertising."
+      }
+    },
+    "ui": {
+      "type": "noul",
+      "instructions": "Is that image a functional part of a website's interface rather than content?",
+      "criteria": {
+        "true_description": "Logos, icons, avatars, buttons, badges, spacers, or interface sprites.",
+        "false_description": "Photographs, illustrations, memes, charts, screenshots, or any other content image."
+      }
+    }
+  },
+  "customTemplate": "Does that text match this description? Description: {rule}",
+  "defaultCustomRules": [
+    "Negative about AI: any criticism, fear, doom, complaint, pessimism, resentment or hostility toward AI or its effects on jobs, learning, creativity, society or safety, in any tone, including calm or reasoned arguments that AI is dangerous or harmful.",
+    "Advertising: an ad, sponsored or promoted post, sales pitch, discount or sign-up offer, affiliate or referral plug, or self-promotion of a product, service, channel or newsletter.",
+    "Violence, death or tragedy: news, footage or descriptions of shootings, killings, assaults, fatal accidents, war, abuse, disasters or other distressing events.",
+    "Complaining: the author airs a grievance or dissatisfaction about a product, service, company, price, usage limit, policy, job, community or other people, in any tone, including polite, detailed or data-backed complaints, and headlines that report a bad personal experience, such as how fast a usage limit or allowance was used up. Neutral bug reports with steps to reproduce, requests for help, and critiques of an argument or study do not count.",
+    "Accusations: alleging or insinuating that a person, company or group lied, cheated, deceived, acted in bad faith or did something wrong, including calling someone a liar, 'I suspect they...' claims, gotcha or call-out posts, and public denials of such an accusation. Established facts reported with evidence, such as court findings, and criticism of an argument or method do not count.",
+    "Politically charged: partisan or polarising political content, such as attacks on or cheerleading for politicians, parties or political camps, news or posts about hot-button issues such as abortion, guns, immigration, gender or race, election, polling and impeachment drama, how each side reacts to something, political slogans, calls to take a side, and headlines framed to provoke political reactions, whichever side it favours and even in a calm tone. Neutral explanations of policy, law, economics or history, and practical civic information such as how or when to vote, do not count."
+  ],
+  "imageCustomTemplate": "Does that image, or any text shown in it such as a screenshot of a post, match this description? Description: {rule}",
+  "defaultAllowRules": [
+    "Insightful and good-natured: calm, constructive material that teaches something specific and non-obvious, by explaining how or why something works, drawing a conclusion from evidence or data, making a careful argument, or sharing a concrete lesson from experience; or a title that clearly points to such material. It must be both. It fails, however informative or well argued, if it insults, mocks, rants, complains, accuses someone, hints at hidden motives or plots, asks a loaded question, sells something, is politically charged, criticises or fears AI, or dwells on violence, death or tragedy. Opinions without reasons, routine questions, announcements, product news, show-and-tell, small talk, jokes, truisms and vaguely profound remarks fail too."
+  ]
+}
